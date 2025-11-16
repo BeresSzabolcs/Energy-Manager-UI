@@ -37,7 +37,10 @@ html, body{
 	
 }
 
-
+#calendar{
+	display:inline-block;
+	margin:0px 0px 0px 35px;
+}
 .item{
 	position:relative;
 	display:inline-block !important;
@@ -241,7 +244,6 @@ table#allData tr:not(#log){
 	color:#FAFAFA;
 	padding:8px;
 	font-size:0.8em;
-	cursor:pointer;
 }
 
 #var_picker_content{
@@ -257,12 +259,18 @@ table#allData tr:not(#log){
 	padding:8px 12px;
 }
 #prevDayBtn{
+	cursor: pointer;
 	margin-left: 0px;
 }
+#targetDay{
+	cursor: pointer;
+}
 #nextDayBtn{
+	cursor: pointer;
 	margin-right: 12px;
 }
 #varShow{
+	cursor: pointer;
 	float:right;
 }
 #slidecontainer{
@@ -372,4 +380,53 @@ table#allData tr:not(#log){
 }
 strong{
 	font-weight: 600;
+}
+
+#selectedData{
+	width:100%;
+	height: calc(50VH - 50px);
+	table-layout: fixed;
+}
+#selectedData td{
+	height:100%;
+	padding:24px 12px;
+}
+/*
+#selectedData li{
+	display:inline-block;
+	margin: 12px;
+	padding:20px;
+	text-align:center;
+	border:10px #121212 solid;
+	border-radius: 15px;
+	box-shadow: 0px -1px 6px 1px rgba(0,0,0,0.8) inset;
+	-webkit-box-shadow: 0px -1px 6px 1px rgba(0,0,0,0.8) inset;
+	-moz-box-shadow: 0px -1px 6px 1px rgba(0,0,0,0.8) inset;
+	min-width:10%;
+	max-width:48%;
+}
+*/
+#selectedData .name{
+	position:relative;
+	font-size: 2em;
+	width:100%;
+	text-align:center;
+	height:40%;
+}
+#selectedData .value{
+	position:relative;
+	font-size: 4em;
+	padding:12px;
+	width:100%;
+	text-align:center;
+	height:30%;
+	font-weight:600;
+}
+#selectedData .dashboard{
+	position:relative;
+	font-size: 2em;
+	padding:12px;
+	width:100%;
+	text-align:center;
+	height:20%;
 }

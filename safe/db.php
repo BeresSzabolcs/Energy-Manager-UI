@@ -11,8 +11,8 @@ if ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || $_SERVER['SERV
 
 //if($_SERVER['HTTP_HOST']=="localhost"){
 	$databaseName = "energy-manager";
-	$sqlusername ="root";
-	$sqlpassword = "";
+	$sqlusername ="energymanager";
+	$sqlpassword = "821012";
 	/*
 	$mailHost = 'mail.pr.hu';
 	$SMTP_User = 'sarkanym@pr.hu';

@@ -16,6 +16,7 @@ include "safe/db.php";
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/general.css?ver=<?php echo(rand(0, 100))?>">
 <link rel="stylesheet" href="css/footer.css?ver=<?php echo(rand(0, 100))?>">
+<link rel="stylesheet" href="css/sidebar.css?ver=<?php echo(rand(0, 100))?>"">
 <script type="text/javascript" src="js/jquery-3.6.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -29,13 +30,19 @@ include "safe/db.php";
 <body>
 <?php
 //include "navbar.html";
+include "sub/sidebar.html";
 ?>
+
+
+
 <div id="var_picker">
 	<div id="var_picker_head">
-	<button id="prevDayBtn"><i class="fa-regular fa-square-caret-left"></i></button>
-	<input type="date" id="targetDay" name="targetDay">
-	<button id="nextDayBtn"><i class="fa-regular fa-square-caret-right"></i></button>
-	<button id="varShow"><i class="fa-regular fa-list"></i> <i class="fa-regular fa-square-caret-down"></i></button>
+		<div id="calendar">
+			<button id="prevDayBtn"><i class="fa-regular fa-square-caret-left"></i></button>
+			<input type="date" id="targetDay" name="targetDay">
+			<button id="nextDayBtn"><i class="fa-regular fa-square-caret-right"></i></button>
+		</div>
+		<button id="varShow"><i class="fa-regular fa-list"></i> <i class="fa-regular fa-square-caret-down"></i></button>
 	</div>
 	<div id="var_picker_content">
 		<table>
@@ -2438,6 +2445,6 @@ function checkChartCookies() {
 checkChartCookies();
 
 </script>
-
+<script src="js/sidebar.js"></script>
 </body>
 </html>
