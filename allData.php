@@ -599,7 +599,8 @@ document.addEventListener("visibilitychange", () => {
 
 current = "";
 varTypes = {"current_temp": {
-					"type": "float",
+					"type": "hightResultionFloat",
+					//"type": "float",
 					"adj": "",
 					"unit": "°C",
 					"yAxis": "y",
@@ -1453,6 +1454,14 @@ let isChanged = $("#" + k).hasClass('changed');
 			}
 		}
 */
+function roundToOneDecimal(num) {
+    // Math.pow(10, 1) = 10
+    const factor = 10;
+    
+    // Szorozd 10-zel, kerekítsd egésszé, majd oszd vissza 10-zel
+    return Math.round(num * factor) / factor;
+}
+
 function updateData(){
 	// A pufferelés és a trendnyíl logika meghívása a függvény elején
     pushHistoricalData(current);
@@ -1488,7 +1497,9 @@ function updateData(){
 		
 		if(varTypes[k].unit !== undefined && varTypes[k].unit !== null){
 			if(varTypes[k].type == 'float'){
-				$("#" + k + " .value").text(current[k].toFixed(1) + varTypes[k].unit);
+				let val = roundToOneDecimal(current[k]);
+				console.log(current[k]);
+				$("#" + k + " .value").text(val.toFixed(1) + varTypes[k].unit);
 				
 			}else if(varTypes[k].type == 'highResolutionFloat'){
 				$("#" + k + " .value").text(current[k].toFixed(2) + varTypes[k].unit);
