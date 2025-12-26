@@ -42,6 +42,11 @@ include "sub/sidebar.html";
 			<input type="date" id="targetDay" name="targetDay">
 			<button id="nextDayBtn"><i class="fa-regular fa-square-caret-right"></i></button>
 		</div>
+		<div class="slidecontainer">
+			
+			<input type="range" min="0" max="24" value="12" class="timeSlide" id="timeRange">
+			<label for="timeRange"></label>
+		</div>
 		<button id="varShow"><i class="fa-regular fa-list"></i> <i class="fa-regular fa-square-caret-down"></i></button>
 	</div>
 	<div id="var_picker_content">
@@ -185,7 +190,7 @@ include "sub/sidebar.html";
 	</div>
 </div>
 <div class="chart_contaier">
-	<canvas id="heating_chart" style="height:50VH;"></canvas>
+	<canvas id="heating_chart" style="height:65VH;"></canvas>
 </div>
 <div id="chartTextBox"></div>
 <div id="powerConsumptionContainer">
@@ -536,13 +541,13 @@ function interpolateColor(value) {
     // Határértékek
     const minVal = 20;
     const maxVal = 80;
-	let opacity = 0.6;
+	let opacity = 0.8;
     // Kék (#0000FF) és vörös (#FF0000) RGB komponensei
-    const blue = { r: 255, g: 255, b: 0 }; // Kék
+    const blue = { r: 0, g: 0, b: 255 }; // Kék
     const red = { r: 255, g: 0, b: 0 };  // Vörös
 
     // Ha a bemeneti érték a minimum alatt van, adjuk vissza a kéket
-    if (value <= minVal) return "rgba(255, 255, 0, 0)";
+    if (value <= minVal) return "rgba(255, 0, 255, 1)";
 
     // Ha a bemeneti érték a maximum felett van, adjuk vissza a vöröset
     if (value >= maxVal) return "rgba(255, 0, 0, 1)";
@@ -552,7 +557,7 @@ function interpolateColor(value) {
 	
 	// Alpha érték kiszámítása
 	opacity = ratio;
-	if(opacity < 0.1) opacity = 0.1;
+	if(opacity < 0.8) opacity = 0.8;
 	if(opacity > 1) opacity = 1;
 	
     // Színkomponensek kiszámítása
@@ -810,8 +815,8 @@ varTypes = {"current_temp": {
 					"type": "float",
 					"unit": "°C",
 					"yAxis": 'y',
-					"color": "rgba(0, 102, 255, 1)",
-					"bgcolor": "rgba(0, 102, 255, 0.3)",
+					"color": "rgba(0, 88, 255, 1)",
+					"bgcolor": "rgba(0, 88, 255, 0.3)",
 					"trcolor": "resp"
 				},
 				"collector_pressure_air": {
@@ -1514,9 +1519,9 @@ function updateData(){
 					//$("#" + k + " td").attr('style', `background: ${trcolor} !important;`);
 					$("#" + k + " td").css('background', trcolor);
 					
-					$("#" + k + " .value").css("text-shadow", "0px 0px 2px #000, 0px 0px 4px #000");
-					$("#" + k + " .value").css("color", trcolor);
 					//$("#" + k + " .value").css("text-shadow", "0px 0px 2px #000, 0px 0px 4px #000");
+					$("#" + k + " .value").css("color", trcolor);
+					
 					//$("#" + k + " .value").attr('style', `text-shadow: 0px 0px 2px #000, 0px 0px 4px #000; color: ${trcolor}`);
 					setTimeout(() => {
 						adjustFontSize(k);
@@ -1530,7 +1535,7 @@ function updateData(){
 				$("#" + k + " .value").text(current[k]);
 			}
 			
-			
+			$("#" + k + " .value").css("text-shadow", "0px 0px 1px #000, 0px 0px 2px #000");
 			
 			var adj;
 			if(varTypes[k].adj != "undefined"){
@@ -2122,7 +2127,7 @@ function adjustFontSize(cellId) {
         if (textWidth > containerWidth && containerWidth > 0) {
             const scaleFactor = containerWidth / textWidth;
             // Állítsa be az új betűméretet: az eredeti méret szorozva a skálázási faktorral.
-            const newSize = initialFontSize * scaleFactor * 0.95; // 0.95: kis ráhagyás
+            const newSize = initialFontSize * scaleFactor * 0.9; // 0.95: kis ráhagyás
             
             textElement.style.fontSize = newSize + 'px';
         } else {
@@ -2135,18 +2140,23 @@ function adjustFontSize(cellId) {
     // a 'font-size' állítása helyett a villódzás és a performancia javítása érdekében.
 }
 
+
 function addSelectedData(name){
 
 	$("#selectedData").append('<td id="' + name + '" style="background: ' + varTypes[name].bgcolor + '; border:1px ' + varTypes[name].color + ' solid;"><div class="name">' + varTypes[name].name + '</div><div class="value"></div><div class="dashboard"></div></td>');	
 	setTimeout(() => {
 		adjustFontSize(name);
+		//adjustAllCellsFontSize(name);
 	}, 0);
 }
 function removeSelectedData(name){
 	$("#" + name).remove();
 }
 
+
 $( document ).ready(function() {
+	initializeSinceTime();
+	
 	$( "input:checkbox" ).each(function( i ) {
 		var name = $( this ).attr('name');
 		if($(this).is(':checked')){
@@ -2159,9 +2169,38 @@ $( document ).ready(function() {
 	});
 	$("#targetDay").val(get_Date());
 	$("#targetDay").attr('max', get_Date()+1);
-	chartRebuild();
+	//chartRebuild();
+	getChartSinceTime();
 	getACPowerConsumption();
 });
+
+$("#timeRange").on("change", function(){
+	getChartSinceTime();
+});
+
+let sinceTime;
+
+function initializeSinceTime(){
+	const d = new Date();
+	let hour = d.getHours();
+	hour = hour - 4;
+	if(hour < 0) hour = 0;
+	$("#timeRange").val(hour);
+	//$(".slidecontainer label").text(hour);
+}
+
+function getChartSinceTime(){
+	sinceTime = parseInt($("#timeRange").val());
+	
+	const d = new Date();
+	let hour = d.getHours();
+	//sinceTime = hour - sinceTime;
+	if(sinceTime < 1) sinceTime = 1;
+	sinceTime = String(sinceTime).padStart(2, '0');
+	console.log(sinceTime);
+	$(".slidecontainer label").text("Idővonal kezdete: " + sinceTime + " óra");
+	chartRebuild();
+}
 
 $("#varShow").click(function(){
 	if($("#var_picker_content").css("display") == "none"){
@@ -2280,6 +2319,7 @@ var heatingChart = new Chart("heating_chart", {
 		}
     }
 });
+
 
 
 function getChartDatas(name, from, to){
@@ -2413,7 +2453,7 @@ function chartRebuild(){
 	$("#var_picker_content input:checkbox").each(function(index){
 		let name = $(this).attr('name');
 		if($(this).is(':checked')){
-			getChartDatas(name, targetDay + ' 00:00:00', targetDay + ' 23:59:59');
+			getChartDatas(name, targetDay + ' ' + sinceTime + ':00:00', targetDay + ' 23:59:59');
 			
 		}
 	});
@@ -2436,7 +2476,7 @@ $("#var_picker_content input:checkbox").on("change", function(i){
 });
 function addDataset(name){
 	let targetDay = $("#targetDay").val();
-	getChartDatas(name, targetDay + ' 00:00:00', targetDay + ' 23:59:59');
+	getChartDatas(name, targetDay + ' ' + sinceTime + ':00:00', targetDay + ' 23:59:59');
 }
 function removeDataset(id){
 	let name = $("label[for=" + id + "]").text();

@@ -383,8 +383,9 @@ strong{
 }
 
 #selectedData{
+	position:relative;
 	width:100%;
-	height: calc(50VH - 50px);
+	/*height: calc(40VH - 50px);*/
 	table-layout: fixed;
 }
 #selectedData td{
@@ -408,18 +409,18 @@ strong{
 */
 #selectedData .name{
 	position:relative;
-	font-size: 2em;
+	font-size: 1em;
 	width:100%;
 	text-align:center;
-	height:40%;
+	height:80px;
 }
 #selectedData .value{
 	position:relative;
-	font-size: 4em;
+	font-size: 3.3em;
 	padding:12px;
 	width:100%;
 	text-align:center;
-	height:30%;
+	height:80px;
 	font-weight:600;
 }
 #selectedData .dashboard{
@@ -428,5 +429,9 @@ strong{
 	padding:12px;
 	width:100%;
 	text-align:center;
-	height:20%;
+	height:20px;
+}
+.slidecontainer{
+	position:relative;
+	display:inline-block;
 }
