@@ -435,3 +435,10 @@ strong{
 	position:relative;
 	display:inline-block;
 }
+.chatBox{
+	border:0;
+	width:100%;
+	min-height:200px;
+	background:rgba(200,200,200,0.15);
+	padding:15px 10px;
+}

@@ -208,6 +208,8 @@ include "sub/sidebar.html";
 -->
 </tr>
 </table>
+
+<textarea class="chatBox">Itt tudunk beszélgetni is. Nem menti el, csak bele tudsz írni.</textarea>
 <!--
 <table id="allData">
 	<tr>
