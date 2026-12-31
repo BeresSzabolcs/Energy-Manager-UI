@@ -209,7 +209,7 @@ include "sub/sidebar.html";
 </tr>
 </table>
 
-<textarea class="chatBox">Itt tudunk beszélgetni is. Nem menti el, csak bele tudsz írni.</textarea>
+<textarea class="chatBox" placeholder="..."></textarea>
 <!--
 <table id="allData">
 	<tr>

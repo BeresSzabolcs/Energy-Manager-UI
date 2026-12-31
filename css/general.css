@@ -436,8 +436,10 @@ strong{
 	display:inline-block;
 }
 .chatBox{
+	margin-top:15px;
 	border:0;
-	width:100%;
+	border-top:1px #AAA solid;
+	width:calc(100% - 20px);
 	min-height:200px;
 	background:rgba(200,200,200,0.15);
 	padding:15px 10px;

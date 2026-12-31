@@ -155,7 +155,10 @@ include "sub/sidebar.html";
 				</td>
 			</tr>
 			<tr>
-				
+				<td>
+					<input type="checkbox" id="collector_valve_cbx" name="collector_valve">
+					<label for="collector_valve">Kollektor szabályzószelep</label>
+				</td>
 				<td>
 					<input type="checkbox" id="collector_starting_faults_cbx" name="collector_starting_faults">
 					<label for="collector_starting_faults">Hibás indítások száma</label>
@@ -168,13 +171,14 @@ include "sub/sidebar.html";
 					<input type="checkbox" id="water_pressure_cbx" name="water_pressure">
 					<label for="water_pressure">HMV nyomás</label>
 				</td>
+				
+				
+			</tr>
+			<tr>
 				<td>
 					<input type="checkbox" id="hot_water_outgoing_temp_cbx" name="hot_water_outgoing_temp">
 					<label for="hot_water_outgoing_temp">HMV kimenő cső hőmérséklet</label>
 				</td>
-				
-			</tr>
-			<tr>
 				<td>
 					<input type="checkbox" id="hot_water_incoming_temp_cbx" name="hot_water_incoming_temp">
 					<label for="hot_water_incoming_temp">HMV visszatérő cső hőmérséklet</label>
@@ -667,8 +671,8 @@ varTypes = {"current_temp": {
 					"setConfirm": 1,
 					"module": "heater",
 					"yAxis": 'y1',
-					"color": "rgba(0, 152, 0, 0.1)",
-					"bgcolor": "rgba(0, 152, 0, 0.15)"
+					"color": "rgba(255, 69, 0, 1)",
+					"bgcolor": "rgba(255, 69, 0, 0.05)"
 				},				
 				"collector_pump": {
 					"type": "int",
@@ -677,8 +681,8 @@ varTypes = {"current_temp": {
 					"setConfirm": 1,
 					"module": "collector",
 					"yAxis": 'y1',
-					"color": "rgba(29, 80, 200, 0.4)",
-					"bgcolor": "rgba(29, 80, 200, 0.2)"
+					"color": "rgba(0, 0, 255, 1)",
+					"bgcolor": "rgba(0, 0, 255, 0.05)"
 				},
 				"water_pump": {
 					"type": "int",
@@ -733,8 +737,8 @@ varTypes = {"current_temp": {
 					"setConfirm": 1,
 					"module": "heater",
 					"yAxis": 'y1',
-					"color": "rgba(255, 204, 0, 1)",
-					"bgcolor": "rgba(255, 204, 0, 0.3)"
+					"color": "rgba(255, 0, 0, 1)",
+					"bgcolor": "rgba(255, 0, 0, 0.05)"
 				},
 				"collector_valve": {
 					"type": "int",
@@ -746,8 +750,8 @@ varTypes = {"current_temp": {
 					"setConfirm": 0,
 					"module": "collector",
 					"yAxis": 'y1',
-					"color": "rgba(102, 255, 102, 1)",
-					"bgcolor": "rgba(5, 71, 193, 0.3)"
+					"color": "rgba(20, 20, 100, 1)",
+					"bgcolor": "rgba(20, 20, 150, 0.05)"
 				},
 				"outer_temp": {
 					"type": "float",
@@ -2170,8 +2174,7 @@ var heatingChart = new Chart("heating_chart", {
 				ticks: {
 					beginAtZero: true
 				},
-				min: 0,
-				max: 1
+				min: 0
 			}
 		},
 		/*
@@ -2253,8 +2256,8 @@ function addChartData(name, label, datas){
 	if(yAxis == 'y1'){
 		fill = true;
 		tension = 0;
-		type = 'bar';
-		borderWidth = 0;
+		type = 'line';
+		borderWidth = 1;
 	}else{
 		fill = false;
 		tension = 0.4;
